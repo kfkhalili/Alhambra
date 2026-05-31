@@ -344,6 +344,9 @@ healthchecksdb
 /Build
 /build
 
+# macOS app bundle produced by make-macos-app.sh
+/Alhambra.app/
+
 # Tantrix solutions
 *.solutions.txt
 
