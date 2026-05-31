@@ -1,4 +1,5 @@
 #include <dak/tiling_style/mosaic_io.h>
+#include <stdexcept>
 #include <dak/tiling_style/styled_mosaic.h>
 
 #include <dak/tiling_style/colored.h>
@@ -224,7 +225,7 @@ namespace dak
             else if (const auto plain = dynamic_cast<const tiling_style::plain_t *>(&a_style))
                write_plain(file, *plain);
             else
-               throw std::exception(L::t("Unknown style type."));
+               throw std::runtime_error(L::t("Unknown style type."));
          }
 
          ////////////////////////////////////////////////////////////////////////////
@@ -311,7 +312,7 @@ namespace dak
 
             new_mosaic->tiling = tiling::find_tiling(known_tilings, tiling_name);
             if (!new_mosaic->tiling)
-               throw std::exception(
+               throw std::runtime_error(
                   utility::narrow_text(
                      utility::format(L::t(L"Unknown tiling %s."), tiling_name.c_str())).c_str());
 
@@ -391,7 +392,7 @@ namespace dak
             else if (const auto irregular_figure = dynamic_cast<const tiling::irregular_figure_t*>(&fig))
                write_irregular_figure(file, *irregular_figure);
             else
-               throw std::exception(L::t("Unknown figure type."));
+               throw std::runtime_error(L::t("Unknown figure type."));
          }
 
          void write_mosaic(std::wostream& file, const mosaic_t& mosaic)
@@ -505,7 +506,7 @@ namespace dak
             }
             else
             {
-               throw std::exception(L::t("Unknown style type."));
+               throw std::runtime_error(L::t("Unknown style type."));
             }
 
             // TODO: shared identical mosaic between layers? That would speed-up map updates.

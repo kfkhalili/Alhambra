@@ -7,7 +7,6 @@ set(CMAKE_AUTOUIC ON)
 find_package(Qt5 COMPONENTS Core REQUIRED)
 find_package(Qt5 COMPONENTS Widgets REQUIRED)
 find_package(Qt5 COMPONENTS Gui REQUIRED)
-find_package(Qt5 COMPONENTS WinExtras REQUIRED)
 
 add_library(tiling_ui_qt
    include/dak/tiling_ui_qt/ask.h                  src/ask.cpp
@@ -33,7 +32,7 @@ target_link_libraries(tiling_ui_qt
    tiling tiling_style
    dak_utility dak_geometry dak_ui dak_ui_qt
    QtAdditions
-   QtAdditions Qt5::Core Qt5::Widgets Qt5::Gui Qt5::WinExtras
+   QtAdditions Qt5::Core Qt5::Widgets Qt5::Gui
 )
 
 target_compile_features(tiling_ui_qt PUBLIC

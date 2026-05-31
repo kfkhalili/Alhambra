@@ -214,7 +214,7 @@ namespace dak
          tiling->author = my_tiling_desc->get_author();
 
          if (tiling->name.length() <= 0)
-            tiling->name = file.filename();
+            tiling->name = file.filename().wstring();
 
          return tiling;
       }

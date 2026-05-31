@@ -66,7 +66,7 @@ namespace dak
       // Show a dialog to open or save a tiling.
       std::shared_ptr<tiling_t> ask_open_tiling(std::filesystem::path& path, QWidget* parent)
       {
-         path = ask_open(L::t(L"Load Tiling"), L::t(tiling_file_types), parent, get_user_tilings_folder().c_str());
+         path = ask_open(L::t(L"Load Tiling"), L::t(tiling_file_types), parent, get_user_tilings_folder().wstring().c_str());
          if (path.empty())
             return {};
          std::wifstream file(path);
@@ -78,12 +78,12 @@ namespace dak
          if (!tiling)
             return false;
 
-         path = ask_save(L::t(L"Save Tiling"), L::t(tiling_file_types), parent, get_user_tilings_folder().c_str());
+         path = ask_save(L::t(L"Save Tiling"), L::t(tiling_file_types), parent, get_user_tilings_folder().wstring().c_str());
          if (path.empty())
             return false;
 
          if( tiling->name.empty() )
-            tiling->name = path.stem();
+            tiling->name = path.stem().wstring();
 
          {
             std::wofstream file(path, std::ios::out | std::ios::trunc);
@@ -97,7 +97,7 @@ namespace dak
       std::vector<std::shared_ptr<styled_mosaic_t>> ask_open_layered_mosaic(const known_tilings_t& knowns, std::filesystem::path& path, QWidget* parent)
       {
          // TODO: make try/catch optional during ask_open_layered_mosaic.
-         path = ask_open(L::t(L"Load Mosaic"), L::t(layered_mosaic_file_types), parent, get_user_mosaics_folder().c_str());
+         path = ask_open(L::t(L"Load Mosaic"), L::t(layered_mosaic_file_types), parent, get_user_mosaics_folder().wstring().c_str());
          if (path.empty())
             return {};
          try
@@ -116,7 +116,7 @@ namespace dak
       bool ask_save_layered_mosaic(const std::vector<std::shared_ptr<styled_mosaic_t>>& layers, std::filesystem::path& path, QWidget* parent)
       {
          // TODO: make try/catch optional during ask_save_layered_mosaic
-         path = ask_save(L::t(L"Save Mosaic"), L::t(layered_mosaic_file_types), parent, get_user_mosaics_folder().c_str());
+         path = ask_save(L::t(L"Save Mosaic"), L::t(layered_mosaic_file_types), parent, get_user_mosaics_folder().wstring().c_str());
          if (path.empty())
             return false;
          try

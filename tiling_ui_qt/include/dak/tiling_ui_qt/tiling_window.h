@@ -15,7 +15,7 @@
 #include <functional>
 #include <filesystem>
 
-class QTooButton;
+class QToolButton;
 class QDockWidget;
 
 namespace dak

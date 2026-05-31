@@ -3,14 +3,28 @@
 #include <dak/utility/text.h>
 
 #include <QtWidgets/qapplication.h>
+#include <QtCore/qdir.h>
 
 #include "resource.h"
 
+#ifdef _WIN32
 static HINSTANCE appInstance;
+#endif
 
 int main(int argc, char **argv)
 {
    QScopedPointer<QApplication> app(new QApplication(argc, argv));
+
+#ifdef __APPLE__
+   // Launched from a .app bundle (double-click), the working directory is "/",
+   // so the relative ./tilings and ./mosaics data folders are not found. When
+   // running inside a bundle, switch to its Resources folder which holds them.
+   {
+      const QString resources = QCoreApplication::applicationDirPath() + "/../Resources";
+      if (QDir(resources + "/tilings").exists())
+         QDir::setCurrent(resources);
+   }
+#endif
 
    //dak::utility::L::initialize();
 
@@ -73,9 +87,11 @@ int main(int argc, char **argv)
    return app->exec();
 }
 
+#ifdef _WIN32
 int wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, wchar_t* lpCmdLine, int nCmdShow)
 {
    appInstance = hInstance;
    return main(0, 0);
 }
+#endif
 

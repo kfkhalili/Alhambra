@@ -18,7 +18,7 @@ namespace dak
    {
       std::wstring add_tiling(known_tilings_t& tilings, const std::shared_ptr<tiling_t>& tiling, const std::filesystem::path& path)
       {
-         const std::wstring name = tiling->name.length() > 0 ? tiling->name : path.stem().c_str();
+         const std::wstring name = tiling->name.length() > 0 ? tiling->name : path.stem().wstring();
          tilings[name] = tiling;
          return name;
       }

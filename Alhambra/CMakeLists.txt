@@ -7,13 +7,12 @@ set(CMAKE_AUTOUIC ON)
 find_package(Qt5 COMPONENTS Core REQUIRED)
 find_package(Qt5 COMPONENTS Widgets REQUIRED)
 find_package(Qt5 COMPONENTS Gui REQUIRED)
-find_package(Qt5 COMPONENTS WinExtras REQUIRED)
 find_package(Qt5 COMPONENTS Svg REQUIRED)
 
 add_executable(Alhambra WIN32
    src/Alhambra.cpp
 
-   resources/resource.rc                resources/resource.h
+                  resources/resource.h
 
    "${PROJECT_SOURCE_DIR}/LICENSE"
    "${PROJECT_SOURCE_DIR}/README.md"
@@ -31,7 +30,7 @@ target_link_libraries(Alhambra PUBLIC
    dak_ui
    dak_ui_qt
    QtAdditions
-   Qt5::Widgets Qt5::Gui Qt5::Core Qt5::WinExtras Qt5::Svg
+   Qt5::Widgets Qt5::Gui Qt5::Core Qt5::Svg
 )
 
 target_compile_features(Alhambra PUBLIC
@@ -52,7 +51,7 @@ target_include_directories(Alhambra PUBLIC
 )
 
 add_custom_command(TARGET Alhambra POST_BUILD
-   COMMAND "${Qt5_DIR}/../../../bin/windeployqt.exe" --no-webkit2 --no-angle --no-system-d3d-compiler --no-opengl-sw "$<TARGET_FILE:Alhambra>"
+   COMMAND ${CMAKE_COMMAND} -E echo "windeployqt skipped on macOS"
 )
 
 add_custom_command(TARGET Alhambra POST_BUILD

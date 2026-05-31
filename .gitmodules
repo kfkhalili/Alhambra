@@ -3,4 +3,4 @@
 	url = https://github.com/pierrebai/QtAdditions.git
 [submodule "dak"]
 	path = dak
-	url = https://github.com/pierrebai/dak.git
+	url = https://github.com/kfkhalili/dak.git

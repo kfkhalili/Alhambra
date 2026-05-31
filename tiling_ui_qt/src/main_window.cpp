@@ -21,7 +21,9 @@
 #include <QtWidgets/qboxlayout.h>
 #include <QtWidgets/qerrormessage.h>
 #include <QtWidgets/qtoolbar.h>
+#ifdef _WIN32
 #include <QtWinExtras/qwinfunctions.h>
+#endif
 #include <QtSvg/qsvggenerator.h>
 
 #include <fstream>
@@ -46,12 +48,12 @@ namespace dak
       , my_original_mosaic(new ui::layered_t)
       {
          add_tilings_from(LR"(./tilings)");
-         add_tilings_from(get_user_tilings_old_folder());
-         add_tilings_from(get_user_tilings_folder());
+         add_tilings_from(get_user_tilings_old_folder().wstring());
+         add_tilings_from(get_user_tilings_folder().wstring());
 
          my_mosaic_gen.add_folder(LR"(./mosaics)");
-         my_mosaic_gen.add_folder(get_user_mosaics_old_folder());
-         my_mosaic_gen.add_folder(get_user_mosaics_folder());
+         my_mosaic_gen.add_folder(get_user_mosaics_old_folder().wstring());
+         my_mosaic_gen.add_folder(get_user_mosaics_folder().wstring());
 
          build_ui(icons);
          fill_ui();
@@ -178,7 +180,9 @@ namespace dak
          addToolBar(toolbar);
          addDockWidget(Qt::DockWidgetArea::LeftDockWidgetArea, my_layers_dock);
          addDockWidget(Qt::DockWidgetArea::LeftDockWidgetArea, figures_dock);
+         #ifdef _WIN32
          setWindowIcon(QIcon(QtWin::fromHICON((HICON)::LoadImage(GetModuleHandle(0), MAKEINTRESOURCE(icons.app_icon), IMAGE_ICON, 256, 256, 0))));
+         #endif
          resizeDocks({ my_layers_dock , figures_dock }, { 400, 400 }, Qt::Horizontal);
       }
 
@@ -244,7 +248,7 @@ namespace dak
             if (layers.size() == 0)
                return;
             self->clear_undo_stack();
-            self->update_mosaic_map(layers, path.filename());
+            self->update_mosaic_map(layers, path.filename().wstring());
          });
 
          my_save_mosaic_action->connect(my_save_mosaic_action, &QAction::triggered, [self=this]()
@@ -269,7 +273,7 @@ namespace dak
             if (fileName.empty())
                return;
 
-            self->my_layered_canvas->grab().save(QString::fromWCharArray(fileName.c_str()));
+            self->my_layered_canvas->grab().save(QString::fromWCharArray(fileName.wstring().c_str()));
          });
 
          my_export_svg_action->connect(my_export_svg_action, &QAction::triggered, [self=this]()
@@ -279,7 +283,7 @@ namespace dak
                return;
 
             QSvgGenerator svg_gen;
-            svg_gen.setFileName(QString::fromWCharArray(fileName.c_str()));
+            svg_gen.setFileName(QString::fromWCharArray(fileName.wstring().c_str()));
             svg_gen.setSize(self->my_layered_canvas->size());
             svg_gen.setViewBox(QRect(QPoint(0,0), self->my_layered_canvas->size()));
             QPainter painter(&svg_gen);

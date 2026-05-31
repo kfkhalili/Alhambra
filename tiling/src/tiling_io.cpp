@@ -1,4 +1,5 @@
 #include <dak/tiling/tiling_io.h>
+#include <stdexcept>
 
 #include <dak/tiling/translation_tiling.h>
 #include <dak/tiling/inflation_tiling.h>
@@ -78,7 +79,7 @@ namespace dak
          std::wstring sentry;
          file >> sentry;
          if (sentry != translation_tiling_sentry && sentry != inflation_tiling_sentry && sentry != inflation_old_tiling_sentry)
-            throw std::exception(L::t("This isn't a tiling file."));
+            throw std::runtime_error(L::t("This isn't a tiling file."));
 
          const bool is_inflation = (sentry == inflation_tiling_sentry);
          const bool is_old_inflation = (sentry == inflation_old_tiling_sentry);
@@ -86,7 +87,7 @@ namespace dak
          std::wstring name;
          file >> std::quoted(name);
          if (name.empty())
-            throw std::exception(L::t("Invalid tiling file."));
+            throw std::runtime_error(L::t("Invalid tiling file."));
 
          int tile_count = 0;
          file >> tile_count;
