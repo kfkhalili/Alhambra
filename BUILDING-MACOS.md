@@ -56,6 +56,21 @@ Produces a self-contained, ad-hoc-signed `Alhambra.app` — Qt frameworks bundle
 via `macdeployqt`, with the tiling/mosaic data and an icon included. Drag it to
 `/Applications`. Re-run the script after any rebuild to refresh the bundle.
 
+## Build a distributable .dmg
+
+```sh
+./make-dmg.sh      # produces Alhambra-<version>-macos-arm64.dmg
+```
+
+The `.dmg` contains `Alhambra.app`, an `Applications` drop target, and a short
+"How to open" note. The app is **ad-hoc signed, not notarized**, so the first
+time a user opens a *downloaded* copy, Gatekeeper warns that Apple "cannot check
+it for malicious software." They open it once via **right-click → Open** or
+**System Settings → Privacy & Security → Open Anyway** (or
+`xattr -dr com.apple.quarantine /Applications/Alhambra.app`), after which it
+launches normally. Notarizing (a paid Apple Developer account) would remove the
+warning entirely.
+
 ## What changed for macOS
 
 Application repo (this repo):

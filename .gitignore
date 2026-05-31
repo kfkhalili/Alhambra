@@ -347,6 +347,9 @@ healthchecksdb
 # macOS app bundle produced by make-macos-app.sh
 /Alhambra.app/
 
+# Distributable disk image produced by make-dmg.sh
+/Alhambra-*.dmg
+
 # Tantrix solutions
 *.solutions.txt
 
